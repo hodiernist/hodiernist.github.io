@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Write to us | Hodiernist</title>
+<meta name="description" content="Write to us | Hodiernist">
+<link rel="canonical" href="https://hodiernist.com/contact.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hodiernist.com/contact.html">
+<meta property="og:title" content="Write to us | Hodiernist">
+<meta property="og:description" content="Write to us | Hodiernist">
+<meta property="og:image" content="https://hodiernist.com/pictures/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="pictures/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div>
+      <a class="home" href="index.html"><span class="name"><img src="pictures/logo.png" width="1700" height="400" alt="Hodiernist, home page"></span></a>
+      <p class="tagline">Today’s tech, explained.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap text">
+  <h1>Write to us</h1>
+  <p class="lead">Which piece of tech should we explain next? Or did we get something wrong?</p>
+  <form class="write" method="post" action="https://script.google.com/macros/s/AKfycbwFGdEnf8JHOYFlrCvhn7Lyrxfw6otbKzuTVe9bEhX1fwSvyE-jhKSAJcngADrMkuNa/exec">
+    <input type="hidden" name="channel" value="hodiernist">
+    <p class="trap" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
+    <fieldset>
+      <legend>What is it about?</legend>
+      <label><input type="radio" name="topic" value="question" checked> <span>A question for a film</span></label>
+      <label><input type="radio" name="topic" value="mistake"> <span>A mistake in a film</span></label>
+      <label><input type="radio" name="topic" value="other"> <span>Something else</span></label>
+    </fieldset>
+    <div class="which">
+      <label for="film">Which film? <small>(if it is about a mistake)</small></label>
+      <select id="film" name="film">
+      <option value="">I’m not sure</option>
+      <option value="is-your-laptop-enough-for-ai">Local AI Explained: Is Your Laptop Enough?</option>
+      <option value="can-ai-run-on-your-own-laptop">Can AI Run on Your Own Laptop?</option>
+      <option value="do-you-still-need-to-pay-for-ai">Do You Still Need to Pay for AI?</option>
+      </select>
+    </div>
+    <label for="message">Your message</label>
+    <textarea id="message" name="message" rows="7" maxlength="3000" required></textarea>
+    <label for="email">Your email address <small>(only if you would like an answer)</small></label>
+    <input id="email" name="email" type="email" maxlength="200" autocomplete="email">
+    <button>Send</button>
+    <p class="status" role="status"></p>
+  </form>
+</main>
+
+<footer>
+  <div class="wrap">
+    <ul aria-label="Hodiernist on other sites">
+      <li><a href="https://www.youtube.com/@Hodiernist">YouTube</a></li>
+      <li><a href="https://www.tiktok.com/@hodiernist">TikTok</a></li>
+      <li><a href="https://www.instagram.com/hodiernist/">Instagram</a></li>
+      <li><a href="https://bsky.app/profile/hodiernist.bsky.social">Bluesky</a></li>
+    </ul>
+    <ul aria-label="About this site">
+      <li><a href="index.html">Home page</a></li><li><a href="about.html">About</a></li><li><a href="privacy.html">Privacy policy</a></li>
+    </ul>
+    <p>Found a mistake? <a href="contact.html">Tell us</a>.</p>
+    <p>Paper Marker Studio</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var f = document.querySelector('form.write'), s = f.querySelector('.status'), b = f.querySelector('button');
+  var film = new URLSearchParams(location.search).get('film');
+  var list = f.elements.film, which = f.querySelector('.which');
+  function show() { which.hidden = f.elements.topic.value !== 'mistake'; if (which.hidden) list.value = ''; }
+  if (film && [].some.call(list.options, function (o) { return o.value === film; })) { f.elements.topic.value = 'mistake'; list.value = film; }
+  show();
+  f.addEventListener('change', show);
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!f.getAttribute('action')) { s.textContent = 'This form is not connected yet. Nothing was sent.'; return; }
+    var data = new URLSearchParams(new FormData(f));
+    data.set('js', '1');
+    b.disabled = true;
+    s.textContent = 'Sending ...';
+    fetch(f.getAttribute('action'), { method: 'POST', body: data }).then(function (r) { return r.json(); }).then(function (r) {
+      if (!r.ok) throw new Error('not saved');
+      f.reset();
+      show();
+      s.textContent = 'Thank you, your message has arrived.';
+    }).catch(function () {
+      s.textContent = 'Sorry, that did not work. Your message is still here: please try again later.';
+    }).then(function () { b.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
