@@ -134,7 +134,7 @@ summary { min-height: 44px; padding-block: 9px; font-weight: 700; cursor: pointe
 .more small { display: block; line-height: 1.4; }
 
 @media (min-width: 840px) {
-  :root { --side: 40px; --thing: 420px; }
+  :root { --side: 40px; --thing: 350px; }
   body { font-size: 1.1875rem; }
   .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 40px; }
   .top { padding-block: 20px; }
@@ -148,11 +148,15 @@ summary { min-height: 44px; padding-block: 9px; font-weight: 700; cursor: pointe
   /* The thing stands on the counter, the stroke runs behind it and into the words, as it does in the logo. */
   .screen .wrap, .screen + .screen .wrap { grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); grid-template-rows: auto auto 1fr; padding-block: 0; }
   .thing { grid-area: 1 / 1 / 4 / 2; align-self: end; margin: 28px 0 0; }
-  .screen .question { grid-area: 1 / 2; align-self: end; padding: 52px 0 22px 48px; font-size: clamp(2.125rem, 3.5vw, 3.125rem); }
+  .screen .question { grid-area: 1 / 2; align-self: end; padding: 86px 0 22px 48px; font-size: clamp(2.125rem, 3.5vw, 3.125rem); }
   .stroke { grid-area: 2 / 1 / 3 / 3; display: grid; grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); margin: 0; padding: 0; background: none; font-size: clamp(1.625rem, 2.6vw, 2.25rem); }
   .stroke::before { content: ""; margin-right: -2px; background: var(--yellow); }
   .stroke span { justify-self: start; padding: 11px 20px 11px 48px; background: var(--yellow); }
-  .screen .answer { grid-area: 3 / 2; margin: 0; padding: 18px 0 36px 48px; }
+  .screen .answer { grid-area: 3 / 2; margin: 0; padding: 18px 0 38px 48px; }
+  .screen:first-child .question { padding-top: 52px; }
+  /* Sources side by side: the words stay short enough for the thing to reach up to the stroke. */
+  .screen .proof br { display: none; }
+  .screen .proof a { margin-right: 12px; }
 
   .below .wrap { grid-template-columns: 1fr 1fr; gap: 60px; padding-block: 60px; }
   footer .wrap { display: grid; grid-template-columns: 1fr auto; grid-auto-flow: dense; align-items: center; column-gap: 40px; }
